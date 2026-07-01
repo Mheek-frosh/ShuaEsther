@@ -13,6 +13,9 @@ import CustomCursor from './components/CustomCursor';
 
 function App() {
   useEffect(() => {
+    // Disable Lenis on mobile devices for better performance
+    if (window.matchMedia("(max-width: 768px)").matches) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
